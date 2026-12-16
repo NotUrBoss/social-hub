@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none';form-action 'none'">
+<title>Instagram | Period report</title>
+<style>/*FONTS*/
+/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="logo">IG</div><div class="hub">Instagram report</div><span class="headnote">Account activity</span><span class="tag">Offline report</span></div></header>
+<section id="fallback" class="wrap">
+<div class="intro"><div><div class="eyebrow">Daily · LAST_DAY</div><h1>LAST_VIEWS account views</h1></div></div>
+<p>Open the downloaded HTML in a browser with JavaScript enabled to explore graphs and export periods.</p></section>
+<main class="wrap" hidden>
+<div class="intro"><div><div id="cutoff" class="eyebrow"></div><h1>Where views came from</h1></div>
+<nav aria-label="Reporting period" id="tabs" class="switch"><button>Daily</button><button>Weekly</button><button>Monthly</button><button>Yearly</button><button>All</button></nav></div>
+<div class="toolbar"><div><strong id="dates" aria-live="polite"></strong><div class="muted" id="time"></div></div><button class="export" id="export"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span id="exportText"></span></button></div>
+<p id="notice" class="muted" hidden></p>
+<section aria-label="Activity graphs" class="trends">
+<div class="line trendTitle"><h2>Trends</h2><span id="horizon" class="muted"></span></div>
+<div class="grid">
+<article class="card plot" id="activity">
+<div class="line"><label for="traffic">Account activity</label><select id="traffic"><option value="views">Views</option><option value="total_interactions">Interactions</option><option value="profile_views">Profile visits</option><option value="website_clicks">Website taps</option></select></div>
+<div class="reading"><strong></strong><span></span></div>
+<div class="surface" role="slider" tabindex="0" aria-label="Explore account values by date"></div>
+<p class="muted legendNote"></p>
+</article>
+<article class="card plot" id="growth">
+<div class="line"><label for="flow">Followers</label><select id="flow"><option value="net">Net growth</option><option value="follows">Follows</option><option value="unfollows">Unfollows</option></select></div>
+<div class="reading"><strong></strong><span></span></div>
+<div class="surface" role="slider" tabindex="0" aria-label="Explore follower values by date"></div>
+<p class="muted legendNote"></p>
+</article>
+</div>
+<div class="graphFoot"><span>Point, tap or use the arrow keys to compare dates. Gaps mean no reading.</span><button id="reset">Latest date</button></div>
+</section>
+<div class="grid" id="summary">
+<section class="card activity" aria-labelledby="viewTitle">
+<div class="line"><h2 id="viewTitle">Account views</h2><div id="group" class="switch small" role="group" aria-label="Break down views"><button>Format</button><button>Audience</button></div></div>
+<div id="views" class="big"></div><strong id="viewCoverage" hidden></strong><div class="muted">Views earned in the period across content of any age.</div>
+<div class="stack" id="chart" aria-hidden="true"></div>
+<div id="legend"></div><div id="check"></div>
+</section>
+<section class="card sample" id="sample" aria-labelledby="sampleTitle">
+<div class="line"><h2 id="sampleTitle">Published in the period</h2><span class="eyebrow">Sample</span></div>
+<div class="big"><span id="inside"></span><span class="unit" id="size"></span></div>
+<div class="muted">Sample rows whose displayed publication date falls in the selected period.</div>
+<div id="ticks" aria-hidden="true"></div>
+<div id="counts"></div>
+<div class="explain"><h3 id="why"></h3><p id="reason"></p></div>
+</section>
+</div>
+<section aria-label="Other account totals" id="metrics"></section>
+<!--REVIEW-->
+<section id="ranking" class="card ranking" aria-labelledby="rankTitle">
+<div class="line"><h2 id="rankTitle">Top posts</h2><div id="mode" class="switch small" role="group" aria-label="Compare publication filters"><button data-mode="before">Before filter</button><button data-mode="after">After filter</button><button data-mode="week">7 days</button></div></div>
+<p id="scope" aria-live="polite"></p>
+<div class="tableblock">
+<table aria-label="Anonymised publication dates from the audit"><thead><tr><th scope="col">Source rank</th><th scope="col">Published</th><th scope="col">Post counter</th><th scope="col">Date check</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="paging"><span id="pageInfo" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+</div>
+<p class="muted">Post counters may include views earned outside the period. A dash means no value was available. K and M indicate rounded figures. The sample preserves original ranks and omits captions, names and links.</p>
+</section>
+<details><summary>How to read this report</summary>
+<p>Daily shows the newest completed day. The two graphs add 13 prior days for context. Weekly covers Monday to Sunday. Monthly and Yearly cover the latest complete calendar month and 12 complete months. All starts on the first completed date with a views reading. Times use the Pacific calendar. The Malaysia end time is exclusive.</p>
+<p>The activity CSV includes the selected completed days. A blank means unavailable. Net growth uses days with both follows and unfollows. A partial graph point covers only the days available in its labelled interval. A reported zero is preserved even if historical collection was limited. Signed interaction values are shown as recorded.</p>
+<p>Format and audience describe the same views. A post counter can include activity outside this period. The optional comparison filters the supplied ranked dates and cannot recover omitted posts. In production, filter the complete catalogue by publication timestamp before ranking.</p>
+</details>
+<footer>Instagram analytics <span>Private report · No live connection</span></footer>
+</main>
+<script type="application/json" id="report">REPORT_JSON</script>
+<script>/*LOGIC*/</script>
+</body></html>

@@ -1,0 +1,5 @@
+# Keep the source export, ranking sample and generated report local.
+*.csv
+*.json
+*.html
+!template.html
