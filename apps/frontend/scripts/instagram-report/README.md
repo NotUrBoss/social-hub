@@ -25,7 +25,7 @@ day,still_counting,views,follows,unfollows,total_interactions,profile_views,webs
 2024-03-01,true,9,1,0,0,0,0
 ```
 
-Save the example as `activity.csv`. The Daily command above exports 29 February with 37 views. The latest complete week ran from 19 to 25 February, before the sample starts. Weekly stays disabled in the browser. The command line prints the empty date range and leaves the output untouched. Use a history file covering that week to try Weekly.
+Save the example as `activity.csv`. The Daily command above exports 29 February with 37 views. The latest complete week ran from 19 to 25 February, before the sample starts. The Weekly tab opens and reports seven missing days. Only its CSV download is disabled. The command line prints the empty date range and leaves the output untouched. Use a history file covering that week to try Weekly.
 
 If the destination already exists, choose a new filename. Both commands return a nonzero exit status and print one line to standard error on failure.
 
@@ -76,3 +76,9 @@ node --test test/*.test.mjs
 ```
 
 The suite covers date boundaries and daylight saving, incomplete history, signed values, counter revisions, ranking limits, graph points, CSV correctness, malformed inputs and safe output handling. For a browser check with the sample above, Daily shows 37 views and +3 net growth. Moving to 28 February shows 15 and −1 in the graphs while the Daily CSV still has just 29 February. The ranking comparison selects one of the two supplied rows.
+
+For additional browser checks in a development environment with Playwright and Chromium available, run the command below. Set `CHROME_BIN` to use an existing Chromium executable. Neither tool is needed to generate reports.
+
+```sh
+node --test checks/browser.cjs
+```

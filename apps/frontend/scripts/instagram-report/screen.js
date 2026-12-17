@@ -65,11 +65,12 @@ function breakdown() {
   press('group', group);
   const groupData = group === 'Format' ? r.media : r.audience;
   const items = Object.entries(groupData.values).filter(([, n]) => n != null);
+  const complete = r.coverage.views === r.expected;
   const ok =
     total > 0 &&
     !groupData.mismatchedDays &&
     items.reduce((s, [, n]) => s + n, 0) === total &&
-    r.coverage.views === r.expected;
+    complete;
   const pct = (n) =>
     !ok
       ? '—'
@@ -107,7 +108,7 @@ function breakdown() {
     ? '✓  ' + num(total) + ' views accounted for'
     : !items.length
       ? 'No breakdown available'
-      : total === 0 && !groupData.mismatchedDays
+      : complete && total === 0 && !groupData.mismatchedDays
         ? 'No views reported'
         : 'Incomplete or inconsistent breakdown · shares hidden';
 }

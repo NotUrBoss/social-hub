@@ -54,3 +54,11 @@ test('missing breakdowns are distinguished from inconsistent counts', () => {
   assert.equal(r.audience.unavailableDays, 1);
   assert.equal(r.audience.residual, null);
 });
+test('reject ambiguous headers instead of silently dropping a breakdown', () => {
+  const field = 'views:media_product_type:REEL';
+  const fixture = (k) => [header + ',' + k, rows[1] + ',120'].join('\n');
+  assert.equal(readHub(fixture(field))[0][field], 120);
+  for (const k of ['"' + field + '"', ' ' + field, field + ' ', field + '"']) {
+    assert.throws(() => readHub(fixture(k)), /unquoted.*spaces/i);
+  }
+});

@@ -16,6 +16,8 @@ export function readHub(text) {
     .replace(/(?:\r?\n)+$/, '')
     .split(/\r?\n/);
   const fields = header.split(',');
+  if (fields.some((k) => k.includes('"') || k !== k.trim()))
+    throw new Error('Use unquoted Hub headers without surrounding spaces.');
   const missing = required.filter((k) => !fields.includes(k));
   if (missing.length)
     throw new Error(

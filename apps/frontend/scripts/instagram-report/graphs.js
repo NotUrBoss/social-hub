@@ -118,18 +118,21 @@ function plotPeriod(tab, points) {
         const px = x(i),
           py = y(v);
         if (bars) {
-          const h = Math.abs(py - baseline);
+          // Keep even the smallest bar on its own side of zero.
+          const h = Math.max(1.3, Math.abs(py - baseline));
+          const start =
+            v > 0 ? baseline - h : v < 0 ? baseline : baseline - h / 2;
           svg +=
             '<rect x="' +
             (px - barWidth / 2) +
             '" width="' +
             barWidth +
             '" y="' +
-            Math.min(py, baseline) +
+            start +
             '" height="' +
-            Math.max(1.3, h) +
+            h +
             '" rx="2" fill="' +
-            (v < 0 ? '#b63b29' : color) +
+            (v < 0 ? '#b63b29' : v === 0 ? '#4f625c' : color) +
             '" opacity="' +
             (partial ? 0.54 : 1) +
             '"/>';
