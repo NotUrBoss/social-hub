@@ -52,3 +52,38 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+  instagram-report:
+    name: Instagram period report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: apps/frontend/scripts/instagram-report
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: apps/frontend/scripts/instagram-report
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+
+      - name: Run report and export tests
+        run: node --test test/*.test.mjs
+
+      - name: Install Playwright outside the workspace
+        run: npm install --prefix "$RUNNER_TEMP/report-browser" --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+
+      - name: Check report charts in Chromium
+        env:
+          NODE_PATH: ${{ runner.temp }}/report-browser/node_modules
+        run: |
+          export CHROME_BIN="${CHROME_BIN:-$(command -v google-chrome || true)}"
+          if [[ -z "$CHROME_BIN" ]]; then
+            "$NODE_PATH/.bin/playwright" install --no-shell chromium
+          fi
+          node --test checks/browser.cjs
