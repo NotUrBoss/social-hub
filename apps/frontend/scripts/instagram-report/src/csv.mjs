@@ -16,12 +16,15 @@ export function readHub(text) {
     .replace(/(?:\r?\n)+$/, '')
     .split(/\r?\n/);
   const fields = header.split(',');
-  if (
-    fields.some((k) => !k) ||
-    new Set(fields).size !== fields.length ||
-    required.some((k) => !fields.includes(k))
-  )
-    throw new Error('Expected original Hub activity fields');
+  const missing = required.filter((k) => !fields.includes(k));
+  if (missing.length)
+    throw new Error(
+      'Missing Hub columns: ' +
+        missing.join(', ') +
+        '. Use the original history CSV.',
+    );
+  if (fields.some((k) => !k) || new Set(fields).size !== fields.length)
+    throw new Error('Hub column names must be nonempty and unique.');
   const seen = new Set();
   if (fields.some((k) => k.startsWith('views:') && !viewFields.includes(k)))
     throw new Error('Unknown view breakdown in Hub export');

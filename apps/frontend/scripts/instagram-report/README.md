@@ -13,10 +13,10 @@ node build.mjs activity.csv report.html
 To export just one period, run the following command. This also prints the totals and per-metric day counts to the terminal.
 
 ```sh
-node export.mjs activity.csv Weekly week.csv
+node export.mjs activity.csv Daily day.csv
 ```
 
-Use the original flat, unquoted CSV. The required fields appear in this synthetic example. Column order is flexible.
+Use the original flat, unquoted history CSV from the Hub. Columns are matched by name. Extra fields such as `reach`, `followers_total` and `source` are allowed. The sample below shows the eight required fields. A period download from this tool lacks `still_counting` and cannot serve as the original history.
 
 ```csv
 day,still_counting,views,follows,unfollows,total_interactions,profile_views,website_clicks
@@ -24,6 +24,10 @@ day,still_counting,views,follows,unfollows,total_interactions,profile_views,webs
 2024-02-29,false,37,4,1,8,6,0
 2024-03-01,true,9,1,0,0,0,0
 ```
+
+Save the example as `activity.csv`. The Daily command above exports 29 February with 37 views. The latest complete week ran from 19 to 25 February, before the sample starts. Weekly stays disabled in the browser. The command line prints the empty date range and leaves the output untouched. Use a history file covering that week to try Weekly.
+
+If the destination already exists, choose a new filename. Both commands return a nonzero exit status and print one line to standard error on failure.
 
 Use one row per Pacific reporting date. The building process needs at least one completed day with a views reading. A blank field means unavailable. Zero is a reading. Counts must be safe integers. Only interactions can have signed source adjustments. Unknown view breakdowns cause an error. See `viewFields` in `src/report.mjs` for the supported optional categories. The output CSV has a date, seven metrics including net growth and eleven breakdown fields. It omits unrelated source columns.
 

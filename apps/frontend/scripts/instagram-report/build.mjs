@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { runCli } from './src/cli.mjs';
 import { readHub } from './src/csv.mjs';
 import { filterDisplay, report, windowFor } from './src/report.mjs';
 
@@ -155,14 +156,16 @@ if (
   process.argv[1] &&
   pathToFileURL(process.argv[1]).href === import.meta.url
 ) {
-  const [input, output, sample] = process.argv.slice(2);
-  if (!output)
-    throw new Error(
-      'Use node build.mjs activity.csv report.html [ranking.json]',
+  runCli(() => {
+    const [input, output, sample] = process.argv.slice(2);
+    if (!output)
+      throw new Error(
+        'Use node build.mjs activity.csv report.html [ranking.json]',
+      );
+    const data = buildData(
+      fs.readFileSync(input, 'utf8'),
+      sample ? readRanking(sample) : {},
     );
-  const data = buildData(
-    fs.readFileSync(input, 'utf8'),
-    sample ? readRanking(sample) : {},
-  );
-  fs.writeFileSync(output, render(data), { flag: 'wx', mode: 0o600 });
+    fs.writeFileSync(output, render(data), { flag: 'wx', mode: 0o600 });
+  });
 }
